@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TalkBox by SWC</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <header class="topbar">
+    <h1>TalkBox <span>by SWC</span></h1>
+    <div class="hint">Front end only. No keys needed.</div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <label class="field">
+        <span class="label">Your text</span>
+        <textarea id="textInput" rows="6" placeholder="Type or paste your script."></textarea>
+      </label>
+
+      <div class="grid">
+        <label class="field">
+          <span class="label">Voice</span>
+          <select id="voiceSelect"></select>
+        </label>
+
+        <label class="field">
+          <span class="label">Style</span>
+          <select id="styleSelect">
+            <option value="default">Default</option>
+            <option value="warm">Warm</option>
+            <option value="calm">Calm</option>
+            <option value="energetic">Energetic</option>
+            <option value="news">Newsreader</option>
+            <option value="lullaby">Lullaby</option>
+            <option value="sing">Sing</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="label">Rate</span>
+          <input id="rate" type="range" min="0.5" max="2" step="0.01" value="1"/>
+          <output id="rateVal">1.00</output>
+        </label>
+
+        <label class="field">
+          <span class="label">Pitch</span>
+          <input id="pitch" type="range" min="0" max="2" step="0.01" value="1"/>
+          <output id="pitchVal">1.00</output>
+        </label>
+
+        <label class="field">
+          <span class="label">Volume</span>
+          <input id="volume" type="range" min="0" max="1" step="0.01" value="1"/>
+          <output id="volumeVal">1.00</output>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="surpriseBtn" class="ghost">Surprise me</button>
+        <div class="spacer"></div>
+        <button id="speakBtn">Speak</button>
+        <button id="stopBtn" class="danger">Stop</button>
+      </div>
+
+      <details class="helper">
+        <summary>Record and download the audio</summary>
+        <p>
+          To save audio without any external key, the browser can record this tab audio while it speaks.
+          Use the Record button below, pick this tab in the prompt, then it will speak and save a file when done.
+        </p>
+        <div class="actions">
+          <button id="recordBtn" class="record">Record and Download</button>
+        </div>
+        <div id="downloads"></div>
+      </details>
+    </section>
+
+    <section class="panel tips">
+      <h2>Quick tips</h2>
+      <ul>
+        <li>Pick voices after the list loads. Try voices that show your preferred accent.</li>
+        <li>Use Style to set a vibe. Sing splits your line and modulates pitch for a tune effect.</li>
+        <li>Surprise me randomises voice and settings.</li>
+        <li>Record works by capturing this tab audio using a browser prompt.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Made for everyone. Works best in Chromium based browsers.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
