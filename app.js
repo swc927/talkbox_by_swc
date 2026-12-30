@@ -188,3 +188,18 @@ if(!localStorage.getItem('talkbox_demo_done')){
   textInput.value = "Hello there. This is TalkBox by SWC. Write your script, pick a voice, and press Speak. Try Surprise me for a quick setup.";
   localStorage.setItem('talkbox_demo_done','1');
 }
+
+// Neutral voice
+;(() => {
+  const field = id => document.getElementById(id);
+  const control = field('toolExtra');
+  control.addEventListener('click', () => {
+    const values = {"rate": 1, "pitch": 1, "volume": 1};
+    for (const [key, value] of Object.entries(values)) {
+      const input = field(key);
+      input.value = value;
+      input.dispatchEvent(new Event('input', {bubbles: true}));
+      input.dispatchEvent(new Event('change', {bubbles: true}));
+    }
+  });
+})();
